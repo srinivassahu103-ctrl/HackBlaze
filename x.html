@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery for Orphanages & Old Age Homes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        main {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #ff4757;
+        }
+        .location-list {
+            margin-top: 20px;
+        }
+        .location-item {
+            background-color: #f1f1f1;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        form input, form button {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        form button {
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #218838;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin: 8px 0;
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        section {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Food Delivery System</h1>
+        <p>Serving Orphanages & Old Age Homes</p>
+    </header>
+
+    <main>
+        <h2>Add Food Request</h2>
+        <form id="foodForm">
+            <label for="location">Select Location:</label>
+            <select id="location" required>
+                <option value="">--Choose Location--</option>
+                <option value="Orphanage A">Orphanage A</option>
+                <option value="Old Age Home B">Old Age Home B</option>
+            </select>
+
+            <label for="foodItem">Food Item:</label>
+            <input type="text" id="foodItem" placeholder="e.g., Rice" required>
+
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" placeholder="e.g., 50" required>
+
+            <button type="submit">Add Request</button>
+        </form>
+
+        <div class="location-list" id="locationList">
+            <h2>Current Requests</h2>
+            <div class="location-item">Orphanage A: No requests yet</div>
+            <div class="location-item">Old Age Home B: No requests yet</div>
+        </div>
+    </main>
+
+    <script>
+        const form = document.getElementById('foodForm');
+        const locationList = document.getElementById('locationList');
+
+        let requests = {
+            "Orphanage A": [],
+            "Old Age Home B": []
+        };
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const loc = document.getElementById('location').value;
+            const item = document.getElementById('foodItem').value;
+            const qty = document.getElementById('quantity').value;
+
+            if(loc && item && qty) {
+                requests[loc].push(`${qty} x ${item}`);
+                updateRequests();
+                form.reset();
+            }
+        });
+
+        function updateRequests() {
+            locationList.innerHTML = "<h2>Current Requests</h2>";
+            for (const loc in requests) {
+                const div = document.createElement('div');
+                div.className = 'location-item';
+                if(requests[loc].length > 0) {
+                    div.innerHTML = `<strong>${loc}:</strong> ${requests[loc].join(', ')}`;
+                } else {
+                    div.innerHTML = `<strong>${loc}:</strong> No requests yet`;
+                }
+                locationList.appendChild(div);
+            }
+        }
+    </script>
+
+</body>
+</html>
